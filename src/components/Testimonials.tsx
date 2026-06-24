@@ -28,12 +28,12 @@ export default function Testimonials() {
   return (
     <section className="py-section-v-padding px-gutter navy-section text-white" id="depoimentos">
       <div className="max-w-container-max-width mx-auto">
-        <div className="text-center mb-16">
+        <div className="text-center mb-10 sm:mb-16">
           <h2 className="font-headline-lg text-headline-lg">O que dizem sobre a Rumo</h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {reviews.map((rev, idx) => (
-            <div key={idx} className="glass-panel p-8 rounded-2xl space-y-4">
+            <div key={idx} className="glass-panel p-6 sm:p-8 rounded-2xl space-y-4">
               <div className="flex text-secondary-fixed">
                 {[...Array(rev.stars)].map((_, i) => (
                   <Icon key={i} name="star" className="h-5 w-5" />

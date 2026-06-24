@@ -32,7 +32,7 @@ export default function FAQ() {
   return (
     <section className="py-section-v-padding px-gutter navy-section" id="faq">
       <div className="max-w-3xl mx-auto">
-        <div className="text-center mb-12">
+        <div className="text-center mb-10 sm:mb-12">
           <h2 className="font-headline-lg text-headline-lg text-primary">Dúvidas Frequentes</h2>
         </div>
         <div className="space-y-4">
@@ -45,7 +45,7 @@ export default function FAQ() {
               >
                 <button
                   onClick={() => toggleIndex(idx)}
-                  className="w-full flex items-center justify-between p-6 cursor-pointer text-left focus:outline-none"
+                  className="w-full flex items-center justify-between gap-4 p-5 sm:p-6 cursor-pointer text-left focus:outline-none"
                 >
                   <span className="font-headline-md text-primary text-lg font-bold">{item.q}</span>
                   <Icon
@@ -57,10 +57,10 @@ export default function FAQ() {
                 </button>
                 <div
                   className={`transition-all duration-300 overflow-hidden ${
-                    isOpen ? "max-h-40 border-t border-white/10" : "max-h-0"
+                    isOpen ? "max-h-72 sm:max-h-40 border-t border-white/10" : "max-h-0"
                   }`}
                 >
-                  <div className="p-6 text-on-surface-variant font-body-md">{item.a}</div>
+                  <div className="p-5 sm:p-6 text-on-surface-variant font-body-md">{item.a}</div>
                 </div>
               </div>
             );

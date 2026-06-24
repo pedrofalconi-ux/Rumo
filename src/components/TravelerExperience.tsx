@@ -4,7 +4,7 @@ export default function TravelerExperience() {
   return (
     <section className="py-section-v-padding px-gutter navy-section text-white overflow-hidden" id="experiencia-viajante">
       <div className="max-w-container-max-width mx-auto">
-        <div className="text-center mb-24 space-y-4">
+        <div className="text-center mb-14 sm:mb-24 space-y-4">
           <h2 className="font-headline-xl text-headline-xl">Sua agência no bolso do seu cliente</h2>
           <p className="font-body-lg text-primary-fixed-dim max-w-2xl mx-auto">
             Cada funcionalidade foi pensada para resolver problemas reais de agências e entregar uma experiência premium.
@@ -12,17 +12,17 @@ export default function TravelerExperience() {
         </div>
 
         {/* Feature 1: Guias & Mapas Offline */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-32">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center mb-20 lg:mb-32">
           <div className="order-2 lg:order-1 relative group">
             <div className="absolute -inset-4 bg-rumo-accent-yellow/10 blur-2xl rounded-full group-hover:bg-rumo-accent-yellow/20 transition-all"></div>
-            <div className="relative glass-panel rounded-3xl p-6 overflow-hidden">
+            <div className="relative glass-panel rounded-3xl p-3 sm:p-6 overflow-hidden">
               <img
                 alt="Guias e Mapas Offline Interface"
                 className="w-full h-auto rounded-xl"
                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuABATWSeqMwyRWFsvIzZjYo3PetGrP1fqnUIeGy2-tFu7vTpee1sN-4eOF0UiiJLFCedpp3XNV59UdUa4e86oPx_KluZtInsdgnEyTqHcRXwvKAm_ac1uDmVd_VwcsmOM1q8G9gERHHc1VvaA7rRHqLIWhh4UMORHLIolZfdpBHu1AHMciTN-G7qyooXjH1PVoSlx1T3ta5VuAi2LV1ycqJIsE9NRafQ4Q4UF1pIEoBozBPOR9p07UChlLnpnCMhvEZXOvF8b9dMm0"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent"></div>
-              <div className="absolute bottom-10 left-10 right-10 bg-white rounded-2xl p-4 shadow-xl">
+              <div className="absolute bottom-4 left-4 right-4 sm:bottom-10 sm:left-10 sm:right-10 bg-white rounded-2xl p-3 sm:p-4 shadow-xl">
                 <div className="flex items-center gap-4 text-primary">
                   <Icon name="globe" className="h-6 w-6 text-rumo-accent-coral" />
                   <div>
@@ -50,7 +50,7 @@ export default function TravelerExperience() {
         </div>
 
         {/* Feature 2: Notificações Contextuais */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-32">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center mb-20 lg:mb-32">
           <div className="space-y-6">
             <span className="inline-block px-3 py-1 bg-rumo-accent-coral text-white font-bold text-[10px] rounded uppercase tracking-widest">
               DESTAQUE
@@ -65,8 +65,8 @@ export default function TravelerExperience() {
             <div className="absolute -inset-4 bg-rumo-accent-coral/10 blur-2xl rounded-full group-hover:bg-rumo-accent-coral/20 transition-all"></div>
             <div className="relative flex justify-center gap-4">
               {/* iPhone Mockup */}
-              <div className="w-64 bg-black rounded-[3rem] p-3 border-4 border-white/20 shadow-2xl rotate-[-3deg] hover:rotate-0 transition-transform duration-500">
-                <div className="h-[480px] bg-gradient-to-br from-indigo-900 to-primary rounded-[2.5rem] overflow-hidden p-6 text-xs text-white">
+              <div className="w-56 sm:w-64 bg-black rounded-[3rem] p-3 border-4 border-white/20 shadow-2xl sm:rotate-[-3deg] hover:rotate-0 transition-transform duration-500">
+                <div className="h-[420px] sm:h-[480px] bg-gradient-to-br from-indigo-900 to-primary rounded-[2.5rem] overflow-hidden p-5 sm:p-6 text-xs text-white">
                   <div className="w-20 h-5 bg-black/40 mx-auto rounded-full mb-8"></div>
                   <div className="bg-white/10 backdrop-blur p-3 rounded-xl mb-3 border border-white/10">
                     <p className="font-bold">Meu Agente • agora</p>
@@ -91,10 +91,10 @@ export default function TravelerExperience() {
         </div>
 
         {/* Feature 3: Itinerários & Atividades */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-32">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center mb-20 lg:mb-32">
           <div className="order-2 lg:order-1 relative group">
             <div className="absolute -inset-4 bg-white/5 blur-2xl rounded-full"></div>
-            <div className="relative glass-panel rounded-3xl p-8">
+            <div className="relative glass-panel rounded-3xl p-5 sm:p-8">
               <div className="space-y-6">
                 <div className="flex gap-4">
                   <div className="w-1/3 h-24 bg-white/5 rounded-xl animate-pulse"></div>
@@ -130,7 +130,7 @@ export default function TravelerExperience() {
         </div>
 
         {/* Feature 4: Sua Marca Reconhecida */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center mb-16 lg:mb-20">
           <div className="space-y-6">
             <span className="inline-block px-3 py-1 bg-rumo-accent-yellow text-on-secondary-fixed font-bold text-[10px] rounded uppercase tracking-widest">
               PERSONALIZÁVEL
@@ -142,7 +142,7 @@ export default function TravelerExperience() {
             </p>
           </div>
           <div className="relative flex justify-center">
-            <div className="relative glass-panel rounded-2xl p-10">
+            <div className="relative glass-panel rounded-2xl p-6 sm:p-10">
               <div className="text-center space-y-4">
                 <div className="w-24 h-24 bg-white rounded-full mx-auto flex items-center justify-center shadow-inner">
                   <Icon name="sparkle" className="h-12 w-12 text-primary" />
@@ -155,8 +155,8 @@ export default function TravelerExperience() {
         </div>
 
         {/* Final CTA */}
-        <div className="text-center pt-20">
-          <button className="font-button text-lg px-12 py-5 rounded-full hover:scale-105 transition-all active:scale-95 font-bold flex items-center gap-3 mx-auto bg-rumo-accent-coral text-white cursor-pointer shadow-lg hover:shadow-xl">
+        <div className="text-center pt-10 sm:pt-20">
+          <button className="w-full sm:w-auto justify-center font-button text-base sm:text-lg px-6 sm:px-12 py-4 sm:py-5 rounded-full hover:scale-105 transition-all active:scale-95 font-bold flex items-center gap-3 mx-auto bg-rumo-accent-coral text-white cursor-pointer shadow-lg hover:shadow-xl">
             Quero esses recursos na minha agência
             <Icon name="arrowRight" className="h-5 w-5" />
           </button>

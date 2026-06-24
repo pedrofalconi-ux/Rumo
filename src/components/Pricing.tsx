@@ -19,10 +19,10 @@ export default function Pricing() {
       <div className="max-w-container-max-width mx-auto">
         <div className="text-center mb-12">
           <h2 className="font-headline-lg text-headline-lg text-primary">Preços Transparentes</h2>
-          <div className="mt-6 inline-flex items-center gap-2 bg-white p-1.5 rounded-full border border-white/30 shadow-lg shadow-black/10">
+          <div className="mt-6 inline-flex max-w-full items-center gap-1.5 sm:gap-2 bg-white p-1.5 rounded-full border border-white/30 shadow-lg shadow-black/10">
             <button
               onClick={() => setBilling("monthly")}
-              className={`px-7 py-2.5 rounded-full font-button text-button transition-all cursor-pointer ${
+              className={`px-5 sm:px-7 py-2.5 rounded-full font-button text-sm sm:text-button transition-all cursor-pointer ${
                 billing === "monthly"
                   ? "bg-secondary-fixed text-primary shadow-sm font-bold"
                   : "text-primary/75 hover:bg-primary/5 hover:text-primary"
@@ -32,7 +32,7 @@ export default function Pricing() {
             </button>
             <button
               onClick={() => setBilling("annually")}
-              className={`px-7 py-2.5 rounded-full font-button text-button transition-all cursor-pointer flex items-center gap-2 ${
+              className={`px-5 sm:px-7 py-2.5 rounded-full font-button text-sm sm:text-button transition-all cursor-pointer flex items-center gap-2 ${
                 billing === "annually"
                   ? "bg-secondary-fixed text-primary shadow-sm font-bold"
                   : "text-primary/75 hover:bg-primary/5 hover:text-primary"
@@ -48,7 +48,7 @@ export default function Pricing() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
           {/* Starter */}
-          <div className="light-panel p-8 rounded-2xl border border-white/10 pricing-card-shadow flex flex-col h-full">
+          <div className="light-panel p-6 sm:p-8 rounded-2xl border border-white/10 pricing-card-shadow flex flex-col h-full">
             <h3 className="font-headline-md text-headline-md text-primary mb-2">Starter</h3>
             <div className="mb-6">
               <span className="text-3xl font-extrabold text-primary">R$ 0</span>
@@ -73,7 +73,7 @@ export default function Pricing() {
           </div>
 
           {/* Pro (Highlighted) */}
-          <div className="light-panel p-8 rounded-2xl border-2 border-secondary pricing-card-shadow flex flex-col h-full relative transform lg:scale-105">
+          <div className="light-panel p-6 sm:p-8 rounded-2xl border-2 border-secondary pricing-card-shadow flex flex-col h-full relative transform lg:scale-105">
             <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-secondary text-white font-bold text-xs px-4 py-1 rounded-full">
               RECOMENDADO
             </div>
@@ -104,7 +104,7 @@ export default function Pricing() {
           </div>
 
           {/* Business */}
-          <div className="light-panel p-8 rounded-2xl border border-white/10 pricing-card-shadow flex flex-col h-full">
+          <div className="light-panel p-6 sm:p-8 rounded-2xl border border-white/10 pricing-card-shadow flex flex-col h-full">
             <h3 className="font-headline-md text-headline-md text-primary mb-2">Business</h3>
             <div className="mb-6">
               <span className="text-3xl font-extrabold text-primary">{getPrice(297)}</span>
@@ -129,7 +129,7 @@ export default function Pricing() {
           </div>
 
           {/* Enterprise */}
-          <div className="light-panel p-8 rounded-2xl border border-white/10 pricing-card-shadow flex flex-col h-full">
+          <div className="light-panel p-6 sm:p-8 rounded-2xl border border-white/10 pricing-card-shadow flex flex-col h-full">
             <h3 className="font-headline-md text-headline-md text-primary mb-2">Enterprise</h3>
             <div className="mb-6">
               <span className="text-3xl font-extrabold text-primary">Sob consulta</span>

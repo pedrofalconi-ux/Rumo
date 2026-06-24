@@ -153,6 +153,7 @@ body {
   background-color: var(--color-surface);
   color: var(--color-on-surface);
   font-family: var(--font-body-md);
+  overflow-x: hidden;
 }
 
 .navy-page {
@@ -241,5 +242,36 @@ body {
     transform: none;
     filter: none;
     transition: none;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --spacing-gutter: 16px;
+    --spacing-section-v-padding: 56px;
+  }
+
+  .font-headline-xl {
+    font-size: 34px;
+    line-height: 40px;
+  }
+
+  .font-headline-lg {
+    font-size: 28px;
+    line-height: 34px;
+  }
+
+  .font-headline-md {
+    font-size: 21px;
+    line-height: 28px;
+  }
+
+  .font-body-lg {
+    font-size: 16px;
+    line-height: 25px;
+  }
+
+  .screen-bottom-blur {
+    height: 72px;
   }
 }

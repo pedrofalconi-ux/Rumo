@@ -13,6 +13,7 @@ type IconName =
   | "hub"
   | "insights"
   | "mail"
+  | "menu"
   | "phone"
   | "playStore"
   | "search"
@@ -20,7 +21,8 @@ type IconName =
   | "share"
   | "sparkle"
   | "star"
-  | "wallet";
+  | "wallet"
+  | "x";
 
 const paths: Record<IconName, ReactNode> = {
   alert: (
@@ -101,6 +103,13 @@ const paths: Record<IconName, ReactNode> = {
       <path d="m3 7 9 6 9-6" />
     </>
   ),
+  menu: (
+    <>
+      <path d="M4 7h16" />
+      <path d="M4 12h16" />
+      <path d="M4 17h16" />
+    </>
+  ),
   phone: (
     <>
       <rect x="7" y="2" width="10" height="20" rx="2" />
@@ -156,6 +165,12 @@ const paths: Record<IconName, ReactNode> = {
       <path d="M20 7H5a2 2 0 0 1 0-4h12" />
       <path d="M5 7h15a1 1 0 0 1 1 1v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5" />
       <path d="M16 13h.01" />
+    </>
+  ),
+  x: (
+    <>
+      <path d="M18 6 6 18" />
+      <path d="m6 6 12 12" />
     </>
   ),
 };

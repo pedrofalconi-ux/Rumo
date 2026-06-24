@@ -37,14 +37,14 @@ export default function Features() {
   return (
     <section className="py-section-v-padding px-gutter navy-section" id="funcionalidades">
       <div className="max-w-container-max-width mx-auto">
-        <div className="text-center mb-16">
+        <div className="text-center mb-10 sm:mb-16">
           <h2 className="font-headline-lg text-headline-lg text-primary">Funcionalidades Poderosas</h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {cards.map((card, index) => (
             <div
               key={index}
-              className="glass-panel p-8 rounded-xl border border-white/15 border-t-4 border-t-secondary transition-transform hover:-translate-y-1"
+              className="glass-panel p-6 sm:p-8 rounded-xl border border-white/15 border-t-4 border-t-secondary transition-transform hover:-translate-y-1"
             >
               <Icon name={card.icon as Parameters<typeof Icon>[0]["name"]} className="h-9 w-9 text-primary mb-4" />
               <h3 className="font-headline-md text-headline-md text-primary mb-2">{card.title}</h3>

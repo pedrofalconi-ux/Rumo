@@ -2,7 +2,7 @@ import Icon from "./Icon";
 
 export default function Hero() {
   return (
-    <header className="relative pt-40 pb-20 px-gutter overflow-hidden navy-section" id="inicio">
+    <header className="relative pt-28 sm:pt-32 lg:pt-40 pb-14 sm:pb-20 px-gutter overflow-hidden navy-section" id="inicio">
       <img
         aria-hidden="true"
         alt=""
@@ -10,8 +10,8 @@ export default function Hero() {
         src="/rumo-compass-mark.svg"
       />
 
-      <div className="max-w-container-max-width mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-        <div className="space-y-8">
+      <div className="max-w-container-max-width mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+        <div className="space-y-6 sm:space-y-8">
           <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/10 text-primary-fixed-dim font-label-caps text-label-caps rounded-full border border-white/10">
             <Icon name="sparkle" className="h-3.5 w-3.5" />
             INTELIGENCIA EM TURISMO
@@ -26,7 +26,7 @@ export default function Hero() {
             sem atritos.
           </p>
 
-          <div className="pt-8 flex items-center gap-6 border-t border-white/15">
+          <div className="pt-6 sm:pt-8 flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 border-t border-white/15">
             <div className="flex -space-x-3">
               {[
                 "Travel consultant",
@@ -63,7 +63,7 @@ export default function Hero() {
 
         <div className="relative">
           <div className="absolute -inset-4 bg-rumo-accent-coral/15 blur-3xl rounded-full"></div>
-          <div className="relative glass-panel rounded-2xl p-4 transform lg:rotate-2 hover:rotate-0 transition-transform duration-500">
+          <div className="relative glass-panel rounded-2xl p-3 sm:p-4 transform lg:rotate-2 hover:rotate-0 transition-transform duration-500">
             <img
               className="w-full h-auto rounded-lg"
               alt="Rumo Dashboard Interface"
