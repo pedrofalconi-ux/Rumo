@@ -1,0 +1,767 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="pt-BR" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Rumo | Monte, compre e gerencie sua viagem</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Nunito+Sans:wght@700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#757680",
+                        "background-alt": "#F7F8FA",
+                        "on-secondary-fixed": "#3a0a00",
+                        "outline-variant": "#c5c6d0",
+                        "on-primary-container": "#8595ca",
+                        "inverse-surface": "#303030",
+                        "on-tertiary-fixed-variant": "#2e4961",
+                        "on-primary-fixed-variant": "#344574",
+                        "surface-container": "#f0eded",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f6f3f2",
+                        "on-surface-variant": "#45464f",
+                        "secondary-fixed": "#ffdbd1",
+                        "on-background": "#1b1c1c",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#ff7449",
+                        "surface": "#fcf9f8",
+                        "surface-tint": "#4c5d8e",
+                        "primary-fixed-dim": "#b4c5fc",
+                        "on-tertiary-fixed": "#001d31",
+                        "on-primary-fixed": "#031846",
+                        "on-tertiary-container": "#7f9ab5",
+                        "surface-container-highest": "#e4e2e1",
+                        "surface-variant": "#e4e2e1",
+                        "primary-fixed": "#dbe1ff",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#aa3710",
+                        "on-surface": "#1b1c1c",
+                        "surface-dim": "#dcd9d9",
+                        "background": "#fcf9f8",
+                        "secondary-fixed-dim": "#ffb59f",
+                        "tertiary-fixed-dim": "#aecae6",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#001d30",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#671900",
+                        "inverse-on-surface": "#f3f0f0",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed-variant": "#862300",
+                        "inverse-primary": "#b4c5fc",
+                        "primary": "#021745",
+                        "primary-container": "#1b2d5b",
+                        "on-tertiary": "#ffffff",
+                        "muted-gray": "#6B7280",
+                        "tertiary-fixed": "#cde5ff",
+                        "surface-container-high": "#eae7e7",
+                        "surface-bright": "#fcf9f8",
+                        "tertiary-container": "#153248",
+                        "rumo-accent-yellow": "#FDE047",
+                        "rumo-accent-coral": "#E8633A"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "grid-columns": "12",
+                        "section-v-padding-mobile": "48px",
+                        "container-max-width": "1280px",
+                        "gutter": "24px",
+                        "section-v-padding": "80px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Nunito Sans"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-xl": ["Nunito Sans"],
+                        "label-caps": ["Inter"],
+                        "button": ["Inter"],
+                        "headline-lg": ["Nunito Sans"],
+                        "headline-md": ["Nunito Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", { "lineHeight": "34px", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "button": ["16px", { "lineHeight": "20px", "fontWeight": "600" }],
+                        "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+        .pricing-card-shadow {
+            box-shadow: 0 10px 40px -10px rgba(27, 45, 91, 0.06);
+        }
+        .feature-gradient-bg {
+            background: radial-gradient(circle at center, #1e3a8a 0%, #021745 100%);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface">
+<!-- Section 1: Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/95 backdrop-blur-md shadow-sm h-20">
+<div class="max-w-container-max-width mx-auto flex items-center justify-between px-gutter h-20">
+<div class="flex items-center gap-4">
+<img alt="Rumo Logo" class="h-10 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuABATWSeqMwyRWFsvIzZjYo3PetGrP1fqnUIeGy2-tFu7vTpee1sN-4eOF0UiiJLFCedpp3XNV59UdUa4e86oPx_KluZtInsdgnEyTqHcRXwvKAm_ac1uDmVd_VwcsmOM1q8G9gERHHc1VvaA7rRHqLIWhh4UMORHLIolZfdpBHu1AHMciTN-G7qyooXjH1PVoSlx1T3ta5VuAi2LV1ycqJIsE9NRafQ4Q4UF1pIEoBozBPOR9p07UChlLnpnCMhvEZXOvF8b9dMm0">
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-button text-button text-primary hover:text-secondary transition-colors" href="#funcionalidades">Funcionalidades</a>
+<a class="font-button text-button text-primary hover:text-secondary transition-colors" href="#para-quem">Para Quem É</a>
+<a class="font-button text-button text-primary hover:text-secondary transition-colors" href="#planos">Planos</a>
+<a class="font-button text-button text-primary hover:text-secondary transition-colors" href="#faq">FAQ</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="font-button text-button text-primary hover:bg-surface-container-low px-4 py-2 rounded-lg transition-all active:scale-95">Entrar</button>
+<button class="font-button text-button bg-secondary text-on-primary px-6 py-2.5 rounded-lg shadow-sm hover:opacity-90 transition-all active:scale-95">Testar grátis</button>
+</div>
+</div>
+</nav>
+<!-- Section 2: Hero -->
+<header class="pt-40 pb-20 px-gutter bg-gradient-to-b from-white to-background-alt overflow-hidden">
+<div class="max-w-container-max-width mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div class="space-y-8">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-secondary-fixed text-secondary font-label-caps text-label-caps rounded-full">
+<span class="material-symbols-outlined text-[14px]">auto_awesome</span>
+                    INTELIGÊNCIA EM TURISMO
+                </div>
+<h1 class="font-headline-xl text-headline-xl text-primary leading-tight">
+                    Monte, compre e gerencie toda a viagem em um só lugar.
+                </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+                    A plataforma definitiva para agências e viajantes que buscam precisão, economia e uma experiência de viagem sem atritos.
+                </p>
+
+<div class="pt-8 flex items-center gap-6 border-t border-outline-variant">
+<div class="flex -space-x-3">
+<div class="w-10 h-10 rounded-full border-2 border-white bg-surface-container-high flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a travel consultant in their 30s, smiling warmly, with a blurred modern office background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCVoORIEPSZkzAg-S37O5OKjt2ERAcI-nH93VNKNGhCZ-jy5Jy_kNkLNiaT-FR8Jn9o7EymTeRr993bDGaJ0Zh1m2qgQKs1ehZeIr6XHrTR1BMFVw-PBzVQlR6RNDC5AI0KFWS03HCxHeO234cNxSNi8gz3_nZyA6vxRve0exkmAvt8E-Fw7H7E06Gbf61jyODEzK9jm7CmUgbCV7kqcLOZOSAX5VEPEXIfXscW3YVYx0cEkh651bYj0HRBHCpLxz1-jx8bdQPG1Y">
+</div>
+<div class="w-10 h-10 rounded-full border-2 border-white bg-surface-container-high flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A friendly professional travel agent profile picture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCASe4meEZg8hGELX25eHTrHMZX7mS9_D7dGr5k_zdIanhQENJt1jE9ntTxNgXNBE3QxqjDXg8AfbiKNWSCOZWFvwF2UyRcWL02iZHmRDPcTni-tbOjrPVh6LaPnjKZbdwX1cZPc3lJcyCdwZtgWpqk1VrEvrfP9bmjdK9tTCTVqxLD7Mbtacvur5ajRYy8YPBkqqtlWuJ7hcFGBPaNaI97itjWu3Jg4o-pHhXXQyPbQzLyzp0ePHKpAxVUASk-qqxgflRFCwa1GW0">
+</div>
+<div class="w-10 h-10 rounded-full border-2 border-white bg-surface-container-high flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close-up of a happy digital nomad traveler." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCWc9h0b8Qhi7AP_3sbC-cCPmxcpI3iXcVwNpOSz3SQ5st9RFDLpkQvZoPIDQslRLrZ7wTOPiLhld3vIC9JORpzlDd6pWkl6mbV6Beqi-AP1_Dmwf0o0DESB-qvoWR3q8YuMhx8O5PVSbcMHTJXRLO6C0cW8fTh4hKNuz2z3Y-azjFdebxifM9H0sffjVisE2fJclcjoeRLG4VgXbEI8QfehQbUt1WLY5h40z8aA4axRLjqG_zpkGuqs8Gxh8IZaiUcQG8fbDc_TU">
+</div>
+</div>
+<div>
+<p class="font-body-md text-body-md font-bold text-primary">+98.000 Viagens Intermediadas</p>
+<div class="flex text-secondary">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &quot;FILL&quot; 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &quot;FILL&quot; 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &quot;FILL&quot; 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &quot;FILL&quot; 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &quot;FILL&quot; 1;">star</span>
+</div>
+</div>
+</div>
+</div>
+<div class="relative">
+<div class="absolute -inset-4 bg-primary/5 blur-3xl rounded-full"></div>
+<div class="relative bg-white rounded-2xl shadow-2xl p-4 border border-outline-variant transform lg:rotate-2 hover:rotate-0 transition-transform duration-500">
+<img class="w-full h-auto rounded-lg" data-alt="Rumo Dashboard Interface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdv_GrZeyYKJikLKtmNvO9zytQ62oBmprFRmN0uiFuKT3NKjVagv6hNcy0GZKipgacUsFE7LYR2lDdNJj6UhFW7XqdX0PkWccArqk62nJ7IR1BTN4enm3UCvRCeHKO8gujrOvH7g0esqjTzT7QBa2WZLuW2o91MBKuFxmxX3D0adNABJKh3u8CgODYz-Hjnbz93cW3xJMRJm28WTBxfqMOt2xR4SASfra2L096Vxbz_2dv4rHR5XPahjb-BlE4FpWN7Z_NdYb4S6M">
+</div>
+</div>
+</div>
+<div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50 animate-pulse">
+    <span class="text-[10px] font-label-caps tracking-widest uppercase">Scroll</span>
+    <span class="material-symbols-outlined">expand_more</span>
+</div></header>
+<!-- Section 3: Problem (Comparison) -->
+<section class="py-section-v-padding px-gutter bg-white"><div class="max-w-container-max-width mx-auto">
+<div class="text-center mb-16 space-y-4">
+<h2 class="font-headline-lg text-headline-lg text-primary">O custo invisível da gestão manual</h2>
+<p class="text-on-surface-variant max-w-2xl mx-auto">Sua agência está crescendo ou apenas trabalhando mais para manter o mesmo lugar?</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+<div class="bg-white p-8 rounded-2xl border border-outline-variant shadow-sm">
+<div class="flex items-center gap-4 mb-8">
+<div class="w-12 h-12 bg-rumo-accent-coral/10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-rumo-accent-coral">warning</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary">A Situação Atual</h3>
+</div>
+<div class="space-y-8">
+<div>
+<p class="font-bold text-primary mb-2">Processos Manuais Exaustivos</p>
+<p class="text-on-surface-variant text-sm">Consultores perdendo 60% do dia preenchendo planilhas e formatando vouchers em PDF.</p>
+</div>
+<div>
+<p class="font-bold text-primary mb-2">Invisibilidade da Marca</p>
+<p class="text-on-surface-variant text-sm">Seu cliente recebe reservas de diversos portais, mas raramente vê a logo da sua agência no pós-venda.</p>
+</div>
+<div class="pt-6 border-t border-outline-variant">
+<p class="italic font-bold text-primary">A Implicação Crítica:</p>
+<p class="font-bold text-primary">Quanto custa para sua agência o tempo perdido com PDFs que ninguém lê?</p>
+</div>
+</div>
+</div>
+<div class="bg-primary p-8 rounded-2xl border-l-4 border-secondary shadow-2xl text-white">
+<div class="flex items-center gap-4 mb-8">
+<div class="w-12 h-12 bg-rumo-accent-coral rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-white">auto_awesome</span>
+</div>
+<h3 class="font-headline-md text-headline-md">A Solução Rumo</h3>
+</div>
+<p class="mb-8 text-primary-fixed-dim">Nós não apenas digitalizamos seu processo, nós libertamos sua equipe para o que realmente importa: **relacionamento e estratégia.**</p>
+<ul class="space-y-6">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-1" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div>
+<p class="font-bold">Escalabilidade Imediata</p>
+<p class="text-sm text-primary-fixed-dim">Aumente sua capacidade de atendimento sem contratar mais pessoal, apenas otimizando o workflow.</p>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-1" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div>
+<p class="font-bold">Autoridade White-Label</p>
+<p class="text-sm text-primary-fixed-dim">Tecnologia de ponta no bolso do seu cliente, com a sua marca em absoluto destaque.</p>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div></section>
+<!-- Section 4: How It Works -->
+<section class="py-section-v-padding px-gutter bg-background-alt overflow-hidden"><div class="max-w-container-max-width mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg text-primary">Como a Rumo potencializa sua agência</h2>
+</div>
+<div class="relative">
+<div class="hidden lg:block absolute top-1/2 left-0 w-full h-0.5 border-t-2 border-dashed border-outline-variant -translate-y-1/2 z-0"></div>
+<div class="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-12">
+<div class="bg-white p-8 rounded-2xl text-center space-y-4 shadow-sm border-t-4 border-secondary">
+<div class="w-16 h-16 bg-primary-container rounded-full flex items-center justify-center mx-auto text-white">
+<span class="material-symbols-outlined text-3xl">hub</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary">Centralize</h3>
+<p class="text-on-surface-variant font-body-md">Integre todos os seus fornecedores em uma interface única de gestão e cotação.</p>
+</div>
+<div class="bg-white p-8 rounded-2xl text-center space-y-4 shadow-sm border-t-4 border-secondary">
+<div class="w-16 h-16 bg-primary-container rounded-full flex items-center justify-center mx-auto text-white">
+<span class="material-symbols-outlined text-3xl">auto_awesome</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary">Automatize</h3>
+<p class="text-on-surface-variant font-body-md">Gere itinerários multimídia e envios automáticos para smartphones em segundos.</p>
+</div>
+<div class="bg-white p-8 rounded-2xl text-center space-y-4 shadow-sm border-t-4 border-secondary">
+<div class="w-16 h-16 bg-primary-container rounded-full flex items-center justify-center mx-auto text-white">
+<span class="material-symbols-outlined text-3xl">insights</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary">Analise</h3>
+<p class="text-on-surface-variant font-body-md">Dashboards de rentabilidade e comportamento do cliente para decisões baseadas em dados.</p>
+</div>
+</div>
+</div>
+</div></section>
+<!-- REDESIGNED SECTION: Experiência do Viajante (Premium Dark Theme) -->
+<section class="py-section-v-padding px-gutter bg-primary text-white overflow-hidden" id="experiencia-viajante">
+<div class="max-w-container-max-width mx-auto">
+<div class="text-center mb-24 space-y-4">
+<h2 class="font-headline-xl text-headline-xl">Sua agência no bolso do seu cliente</h2>
+<p class="font-body-lg text-primary-fixed-dim max-w-2xl mx-auto">Cada funcionalidade foi pensada para resolver problemas reais de agências e entregar uma experiência premium.</p>
+</div>
+<!-- Feature 1: Guias & Mapas Offline -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-32">
+<div class="order-2 lg:order-1 relative group">
+<div class="absolute -inset-4 bg-rumo-accent-yellow/10 blur-2xl rounded-full group-hover:bg-rumo-accent-yellow/20 transition-all"></div>
+<div class="relative bg-white/5 border border-white/10 rounded-3xl p-6 shadow-2xl backdrop-blur-sm overflow-hidden">
+<img alt="Guias e Mapas Offline Interface" class="w-full h-auto rounded-xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuABATWSeqMwyRWFsvIzZjYo3PetGrP1fqnUIeGy2-tFu7vTpee1sN-4eOF0UiiJLFCedpp3XNV59UdUa4e86oPx_KluZtInsdgnEyTqHcRXwvKAm_ac1uDmVd_VwcsmOM1q8G9gERHHc1VvaA7rRHqLIWhh4UMORHLIolZfdpBHu1AHMciTN-G7qyooXjH1PVoSlx1T3ta5VuAi2LV1ycqJIsE9NRafQ4Q4UF1pIEoBozBPOR9p07UChlLnpnCMhvEZXOvF8b9dMm0">
+<!-- Decorative Map UI element simulated -->
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent"></div>
+<div class="absolute bottom-10 left-10 right-10 bg-white rounded-2xl p-4 shadow-xl">
+<div class="flex items-center gap-4 text-primary">
+<span class="material-symbols-outlined text-rumo-accent-coral">restaurant</span>
+<div>
+<p class="font-bold">Restaurantes em Paris</p>
+<p class="text-xs opacity-70">Acessível sem internet</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="order-1 lg:order-2 space-y-6">
+<span class="inline-block px-3 py-1 bg-rumo-accent-yellow text-on-secondary-fixed font-bold text-[10px] rounded uppercase tracking-widest">EXCLUSIVO</span>
+<h3 class="font-headline-xl text-4xl lg:text-5xl text-white">Guias &amp; Mapas Offline</h3>
+<div class="flex items-baseline gap-2">
+<span class="text-rumo-accent-yellow font-black text-5xl">1.950+</span>
+<span class="text-primary-fixed-dim font-bold">destinos offline</span>
+</div>
+<p class="font-body-lg text-primary-fixed-dim leading-relaxed">
+                        Mais de 1.950 destinos globais com pontos de interesse, fotos, descrições e avaliações. Seu cliente nunca fica perdido, mesmo sem conexão de dados.
+                    </p>
+</div>
+</div>
+<!-- Feature 2: Notificações Contextuais -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-32">
+<div class="space-y-6">
+<span class="inline-block px-3 py-1 bg-rumo-accent-coral text-white font-bold text-[10px] rounded uppercase tracking-widest">DESTAQUE</span>
+<h3 class="font-headline-xl text-4xl lg:text-5xl text-white">Notificações Contextuais</h3>
+<p class="font-body-lg text-primary-fixed-dim leading-relaxed">
+                        Interações automáticas e personalizadas durante cada estágio da viagem. Alertas de voo, portão de embarque e lembretes de atividades direto no smartphone e smartwatch do viajante.
+                    </p>
+</div>
+<div class="relative group">
+<div class="absolute -inset-4 bg-rumo-accent-coral/10 blur-2xl rounded-full group-hover:bg-rumo-accent-coral/20 transition-all"></div>
+<div class="relative flex justify-center gap-4">
+<!-- iPhone Mockup Representation -->
+<div class="w-64 bg-black rounded-[3rem] p-3 border-4 border-white/20 shadow-2xl rotate-[-3deg] hover:rotate-0 transition-transform duration-500">
+<div class="h-[480px] bg-gradient-to-br from-indigo-900 to-primary rounded-[2.5rem] overflow-hidden p-6 text-xs">
+<div class="w-20 h-5 bg-black/40 mx-auto rounded-full mb-8"></div>
+<div class="bg-white/10 backdrop-blur p-3 rounded-xl mb-3 border border-white/10">
+<p class="font-bold">Meu Agente • agora</p>
+<p class="">O seu voo AF006 vai decolar as 10:56PM do terminal 2E, portão A23. Fique atento!</p>
+</div>
+<div class="bg-white/10 backdrop-blur p-3 rounded-xl border border-white/10 opacity-50">
+<p class="font-bold text-[10px]">Lembrete • há 1h</p>
+<p class="">Transfer agendado para as 08:00 no lobby do hotel.</p>
+</div>
+</div>
+</div>
+<!-- Watch Mockup Representation -->
+<div class="w-32 h-40 bg-black rounded-[2rem] p-1.5 border-4 border-white/10 shadow-2xl mt-24 rotate-[6deg] hover:rotate-0 transition-transform duration-500 self-center hidden sm:block">
+<div class="h-full bg-primary rounded-[1.5rem] flex flex-col items-center justify-center text-[10px] p-2 text-center">
+<span class="material-symbols-outlined text-rumo-accent-yellow text-xl mb-1">flight_takeoff</span>
+<p class="font-bold">Portão Alterado</p>
+<p class="opacity-70">A23 → B12</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Feature 3: Itinerários & Atividades -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-32">
+<div class="order-2 lg:order-1 relative group">
+<div class="absolute -inset-4 bg-white/5 blur-2xl rounded-full"></div>
+<div class="relative bg-white/10 rounded-3xl border border-white/20 p-8 shadow-2xl backdrop-blur-md">
+<div class="space-y-6">
+<div class="flex gap-4">
+<div class="w-1/3 h-24 bg-white/5 rounded-xl animate-pulse"></div>
+<div class="flex-1 space-y-2">
+<div class="w-3/4 h-4 bg-white/20 rounded"></div>
+<div class="w-full h-3 bg-white/10 rounded"></div>
+<div class="w-1/2 h-3 bg-white/10 rounded"></div>
+</div>
+</div>
+<div class="h-[1px] bg-white/10"></div>
+<div class="space-y-4">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-rumo-accent-yellow"></div>
+<div class="w-1/4 h-3 bg-white/20 rounded"></div>
+</div>
+<div class="w-full h-1 bg-white/10 rounded">
+<div class="w-2/3 h-full bg-rumo-accent-yellow rounded"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="order-1 lg:order-2 space-y-6">
+<span class="inline-block px-3 py-1 bg-white/10 text-white font-bold text-[10px] rounded uppercase tracking-widest border border-white/20">MULTIMÍDIA</span>
+<h3 class="font-headline-xl text-4xl lg:text-5xl text-white">Itinerários &amp; Atividades</h3>
+<p class="font-body-lg text-primary-fixed-dim leading-relaxed">
+                        Roteiros personalizados para viajantes individuais, grupos e eventos corporativos. Documentos, vouchers e passagens organizados de forma visual e intuitiva em um só lugar.
+                    </p>
+</div>
+</div>
+<!-- Feature 4: Sua Marca Reconhecida -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-20">
+<div class="space-y-6">
+<span class="inline-block px-3 py-1 bg-rumo-accent-yellow text-on-secondary-fixed font-bold text-[10px] rounded uppercase tracking-widest">PERSONALIZÁVEL</span>
+<h3 class="font-headline-xl text-4xl lg:text-5xl text-white">Sua Marca Reconhecida</h3>
+<p class="font-body-lg text-primary-fixed-dim leading-relaxed">
+                        Mantenha sua identidade visual em evidência. Inclua sua logo ou arte no app para que seu cliente tenha contato com sua marca a cada acesso, fortalecendo a confiança no seu serviço.
+                    </p>
+</div>
+<div class="relative flex justify-center">
+<div class="relative bg-white/5 border border-white/10 rounded-2xl p-10 backdrop-blur-xl shadow-2xl">
+<div class="text-center space-y-4">
+<div class="w-24 h-24 bg-white rounded-full mx-auto flex items-center justify-center shadow-inner">
+<span class="material-symbols-outlined text-primary text-5xl">auto_awesome</span>
+</div>
+<p class="font-bold text-xl">Sua Logo Aqui</p>
+<p class="text-sm opacity-50">App 100% White-Label</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Final CTA of the narrative block -->
+<div class="text-center pt-20">
+<button class="font-button text-lg px-12 py-5 rounded-full hover:scale-105 transition-all active:scale-95 font-bold flex items-center gap-3 mx-auto bg-rumo-accent-coral text-white">
+                    Quero esses recursos na minha agência
+                    <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Section 5: Features -->
+<section class="py-section-v-padding px-gutter bg-white" id="funcionalidades">
+<div class="max-w-container-max-width mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg text-primary">Funcionalidades Poderosas</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Card 1 -->
+<div class="bg-white p-8 rounded-xl border border-outline-variant border-t-4 border-t-secondary pricing-card-shadow transition-transform hover:-translate-y-1">
+<span class="material-symbols-outlined text-primary text-4xl mb-4">search_insights</span>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">Parceiros certificados</h3>
+<p class="text-on-surface-variant font-body-md">Varremos os Brokers mais competentes do mercado, com alta performance de atendimento e individualidade única.</p>
+</div>
+<!-- Card 2 -->
+<div class="bg-white p-8 rounded-xl border border-outline-variant border-t-4 border-t-secondary pricing-card-shadow transition-transform hover:-translate-y-1">
+<span class="material-symbols-outlined text-primary text-4xl mb-4">account_balance_wallet</span>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">Controle de Gastos</h3>
+<p class="text-on-surface-variant font-body-md">Visibilidade total de custos pré, durante e pós-viagem para empresas e indivíduos.</p>
+</div>
+<!-- Card 3 -->
+<div class="bg-white p-8 rounded-xl border border-outline-variant border-t-4 border-t-secondary pricing-card-shadow transition-transform hover:-translate-y-1">
+<span class="material-symbols-outlined text-primary text-4xl mb-4">security</span>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">Seguro Integrado</h3>
+<p class="text-on-surface-variant font-body-md">Emissão automática de seguros viagem com cobertura premium nas principais seguradoras.</p>
+</div>
+<!-- Card 4 -->
+<div class="bg-white p-8 rounded-xl border border-outline-variant border-t-4 border-t-secondary pricing-card-shadow transition-transform hover:-translate-y-1">
+<span class="material-symbols-outlined text-primary text-4xl mb-4">headset_mic</span>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">Suporte Concierge</h3>
+<p class="text-on-surface-variant font-body-md">Atendimento humano especializado disponível 24/7 para resolver qualquer imprevisto.</p>
+</div>
+<!-- Card 5 -->
+<div class="bg-white p-8 rounded-xl border border-outline-variant border-t-4 border-t-secondary pricing-card-shadow transition-transform hover:-translate-y-1">
+<span class="material-symbols-outlined text-primary text-4xl mb-4">edit_document</span>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">Workflow de Aprovação</h3>
+<p class="text-on-surface-variant font-body-md">Configure regras de viagem para sua equipe e aprove despesas em segundos.</p>
+</div>
+<!-- Card 6 -->
+<div class="bg-white p-8 rounded-xl border border-outline-variant border-t-4 border-t-secondary pricing-card-shadow transition-transform hover:-translate-y-1">
+<span class="material-symbols-outlined text-primary text-4xl mb-4">calendar_month</span>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">Calendário Sync</h3>
+<p class="text-on-surface-variant font-body-md">Sincronize seus itinerários automaticamente com o Google Calendar e Outlook.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 6: For Whom -->
+
+<!-- Section 7: Testimonials -->
+<section class="py-section-v-padding px-gutter bg-primary text-white">
+<div class="max-w-container-max-width mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg">O que dizem sobre a Rumo</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="bg-primary-container p-8 rounded-2xl border border-white/10 space-y-4">
+<div class="flex text-secondary-fixed">
+<span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1;">star</span>
+</div>
+<p class="font-body-md italic text-primary-fixed-dim">"O Rumo mudou a forma como gerencio meus clientes. O que antes levava horas para cotar, hoje faço em minutos."</p>
+<div class="pt-4 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container overflow-hidden">
+<img alt="Marina Silva" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZ3J-DIy7yK1A6t6JCTYt1Bx7KLon_qFq_xJ81zPe7BfjwnPjafHewu3jTPSqqS8xeGaRcP5qCGfKP6YZhyFCbczAMY4Wi0pofJVSPEyK1ObwD9rmXNe2dd9vA7FR1O7is6kxnI1AFnT2d5z2sDcmO8jhqWgvQTdbDU5m_ItK1VjMJG836-DWt0xW2T8J4xetN-kVlOGiKNmtcoRM52KfJge139Bwfjtd_jgyN3h_wJFvV6VMWB6ZiAQuutNpCH-x8w-Sdrv-PbsQ">
+</div>
+<div>
+<p class="font-bold">Marina Silva</p>
+<p class="text-xs text-primary-fixed-dim">Agente de Viagens Senior</p>
+</div>
+</div>
+</div>
+<div class="bg-primary-container p-8 rounded-2xl border border-white/10 space-y-4">
+<div class="flex text-secondary-fixed">
+<span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1;">star</span>
+</div>
+<p class="font-body-md italic text-primary-fixed-dim">"Centralizar as reservas corporativas no Rumo economizou cerca de 25% do nosso orçamento anual de viagens."</p>
+<div class="pt-4 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container overflow-hidden">
+<img alt="Ricardo Antunes" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDK8eU0kWUeuuFzU3nTCJ0Cxlj33Fx0CUvgv-MePFYhexYwwJCxwgQ6DK2wZE9HZ7vPpNA33xIS2nrRFfDERkt6Qb8TU8WLQmaTJFUdX-HyK7lRSO9kCSi_vIg9T5xDp9FmuSX9DiGMhzMRin-h4U86drQlcutcKxDNWzRuUS7rb21U2UpyAPZeMeT5ixmFuYe3YS6s7-Ex_0JKm1oYHNrOZ4ZjEmq4ems1VRq4aUzT41Cooc4722y5F7bM0QtBliMheRbvmVkp42k">
+</div>
+<div>
+<p class="font-bold">Ricardo Antunes</p>
+<p class="text-xs text-primary-fixed-dim">Diretor de Operações</p>
+</div>
+</div>
+</div>
+<div class="bg-primary-container p-8 rounded-2xl border border-white/10 space-y-4">
+<div class="flex text-secondary-fixed">
+<span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1;">star</span>
+</div>
+<p class="font-body-md italic text-primary-fixed-dim">"Como viajante solo, a tranquilidade de ter o suporte do Rumo e todo o roteiro offline é impagável."</p>
+<div class="pt-4 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container overflow-hidden">
+<img alt="Julia Mendes" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvYJZSbLLI_y-19-wAiVanIlCubp-DMuWgmKiusN7PXww0OI_T9u16gzXup-TL3VljAwF_EJG5GzqXkhKJgwaH9Se_EIqAqJZmlCq-xBdrBTd6fDoAOoCO_P1GIlczY_JN5052aDvTIPE1fsIEosiH3TDsO6mn30-bA_jRuTnB08TBA5qWx6PWPdZc-NtsZUzKufdGON3ATikFyQSYYzrFdFFOSWliBJ57tcKMNfZjJFALID-fS9XpgDdIa2iccgKGKjamPxPhWuM">
+</div>
+<div>
+<p class="font-bold">Julia Mendes</p>
+<p class="text-xs text-primary-fixed-dim">Nômade Digital</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 8: Pricing -->
+<section class="py-section-v-padding px-gutter bg-white" id="planos">
+<div class="max-w-container-max-width mx-auto">
+<div class="text-center mb-12">
+<h2 class="font-headline-lg text-headline-lg text-primary">Preços Transparentes</h2>
+<div class="mt-6 inline-flex items-center gap-4 bg-background-alt p-1 rounded-full">
+<button class="px-6 py-2 rounded-full font-button text-button bg-white shadow-sm text-primary transition-all">Mensal</button>
+<button class="px-6 py-2 rounded-full font-button text-button text-on-surface-variant hover:text-primary transition-all flex items-center gap-2">
+                        Anual <span class="bg-secondary-fixed text-secondary text-[10px] px-2 py-0.5 rounded-full font-bold">-20%</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-end">
+<!-- Starter -->
+<div class="bg-white p-8 rounded-2xl border border-outline-variant pricing-card-shadow flex flex-col h-full">
+<h3 class="font-headline-md text-headline-md text-primary mb-2">Starter</h3>
+<div class="mb-6">
+<span class="text-3xl font-extrabold text-primary">R$ 0</span>
+<span class="text-on-surface-variant">/mês</span>
+</div>
+<ul class="space-y-4 mb-8 flex-grow">
+<li class="flex items-center gap-2 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary text-sm">check</span> 1 usuário
+                        </li>
+<li class="flex items-center gap-2 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary text-sm">check</span> 5 reservas/mês
+                        </li>
+<li class="flex items-center gap-2 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary text-sm">check</span> Suporte por e-mail
+                        </li>
+</ul>
+<button class="w-full py-3 rounded-lg border-2 border-primary text-primary font-button text-button hover:bg-primary/5 transition-all">Começar Grátis</button>
+</div>
+<!-- Pro (Highlighted) -->
+<div class="bg-white p-8 rounded-2xl border-2 border-secondary pricing-card-shadow flex flex-col h-full relative transform lg:scale-105">
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-secondary text-white font-bold text-xs px-4 py-1 rounded-full">RECOMENDADO</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">Pro</h3>
+<div class="mb-6">
+<span class="text-3xl font-extrabold text-primary">R$ 97</span>
+<span class="text-on-surface-variant">/mês</span>
+</div>
+<ul class="space-y-4 mb-8 flex-grow">
+<li class="flex items-center gap-2 text-sm text-primary font-bold">
+<span class="material-symbols-outlined text-secondary text-sm">check</span> 3 usuários
+                        </li>
+<li class="flex items-center gap-2 text-sm text-primary font-bold">
+<span class="material-symbols-outlined text-secondary text-sm">check</span> Reservas Ilimitadas
+                        </li>
+<li class="flex items-center gap-2 text-sm text-primary font-bold">
+<span class="material-symbols-outlined text-secondary text-sm">check</span> Relatórios Avançados
+                        </li>
+<li class="flex items-center gap-2 text-sm text-primary font-bold">
+<span class="material-symbols-outlined text-secondary text-sm">check</span> Suporte Chat Prioritário
+                        </li>
+</ul>
+<button class="w-full py-3 rounded-lg bg-secondary text-white font-button text-button hover:opacity-90 shadow-md transition-all">Assinar Agora</button>
+</div>
+<!-- Business -->
+<div class="bg-white p-8 rounded-2xl border border-outline-variant pricing-card-shadow flex flex-col h-full">
+<h3 class="font-headline-md text-headline-md text-primary mb-2">Business</h3>
+<div class="mb-6">
+<span class="text-3xl font-extrabold text-primary">R$ 297</span>
+<span class="text-on-surface-variant">/mês</span>
+</div>
+<ul class="space-y-4 mb-8 flex-grow">
+<li class="flex items-center gap-2 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary text-sm">check</span> 10 usuários
+                        </li>
+<li class="flex items-center gap-2 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary text-sm">check</span> Dashboards Customizados
+                        </li>
+<li class="flex items-center gap-2 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary text-sm">check</span> Workflows de Aprovação
+                        </li>
+</ul>
+<button class="w-full py-3 rounded-lg border-2 border-primary text-primary font-button text-button hover:bg-primary/5 transition-all">Falar com Vendas</button>
+</div>
+<!-- Enterprise -->
+<div class="bg-white p-8 rounded-2xl border border-outline-variant pricing-card-shadow flex flex-col h-full">
+<h3 class="font-headline-md text-headline-md text-primary mb-2">Enterprise</h3>
+<div class="mb-6">
+<span class="text-3xl font-extrabold text-primary">Sob consulta</span>
+</div>
+<ul class="space-y-4 mb-8 flex-grow">
+<li class="flex items-center gap-2 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary text-sm">check</span> Usuários Ilimitados
+                        </li>
+<li class="flex items-center gap-2 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary text-sm">check</span> Integração via API
+                        </li>
+<li class="flex items-center gap-2 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary text-sm">check</span> Gerente de Conta Dedicado
+                        </li>
+</ul>
+<button class="w-full py-3 rounded-lg border-2 border-primary text-primary font-button text-button hover:bg-primary/5 transition-all">Personalizar</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 9: FAQ -->
+<section class="py-section-v-padding px-gutter bg-background-alt" id="faq">
+<div class="max-w-3xl mx-auto">
+<div class="text-center mb-12">
+<h2 class="font-headline-lg text-headline-lg text-primary">Dúvidas Frequentes</h2>
+</div>
+<div class="space-y-4">
+<details class="group bg-white rounded-xl border border-outline-variant overflow-hidden" open="">
+<summary class="flex items-center justify-between p-6 cursor-pointer list-none">
+<span class="font-headline-md text-primary text-lg">A Rumo é uma agência de viagens?</span>
+<span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<div class="px-6 pb-6 text-on-surface-variant font-body-md">
+                        Não, o Rumo é uma plataforma tecnológica que facilita a gestão e compra de viagens através de integrações diretas com os maiores fornecedores do mercado.
+                    </div>
+</details>
+<details class="group bg-white rounded-xl border border-outline-variant overflow-hidden">
+<summary class="flex items-center justify-between p-6 cursor-pointer list-none">
+<span class="font-headline-md text-primary text-lg">Como funcionam as taxas de reserva?</span>
+<span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<div class="px-6 pb-6 text-on-surface-variant font-body-md">
+                        Trabalhamos com tarifas líquidas e repassamos o melhor valor possível. Nossos planos de assinatura cobrem a utilização da plataforma, eliminando taxas abusivas por reserva.
+                    </div>
+</details>
+<details class="group bg-white rounded-xl border border-outline-variant overflow-hidden">
+<summary class="flex items-center justify-between p-6 cursor-pointer list-none">
+<span class="font-headline-md text-primary text-lg">Posso cancelar minha assinatura a qualquer momento?</span>
+<span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<div class="px-6 pb-6 text-on-surface-variant font-body-md">
+                        Sim! Não temos fidelidade em nossos planos mensais. No plano anual, você garante o desconto e pode utilizar por todo o período contratado.
+                    </div>
+</details>
+<details class="group bg-white rounded-xl border border-outline-variant overflow-hidden">
+<summary class="flex items-center justify-between p-6 cursor-pointer list-none">
+<span class="font-headline-md text-primary text-lg">O suporte 24h atende emergências de viagem?</span>
+<span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<div class="px-6 pb-6 text-on-surface-variant font-body-md">
+                        Sim, nosso suporte especializado está pronto para auxiliar em cancelamentos de voos, problemas com check-in ou qualquer imprevisto logístico.
+                    </div>
+</details>
+</div>
+</div>
+</section>
+<!-- Section 10: Final CTA -->
+<section class="py-section-v-padding px-gutter bg-secondary text-white relative overflow-hidden">
+<div class="absolute inset-0 opacity-10">
+<div class="absolute top-0 left-0 w-64 h-64 border-4 border-white rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+<div class="absolute bottom-0 right-0 w-96 h-96 border-4 border-white rounded-full translate-x-1/3 translate-y-1/3"></div>
+</div>
+<div class="max-w-4xl mx-auto text-center relative z-10 space-y-8">
+<h2 class="font-headline-xl text-headline-xl">Pronto para dar um novo rumo às suas viagens?</h2>
+<p class="font-body-lg text-body-lg opacity-90">Junte-se a milhares de profissionais e viajantes que já simplificaram sua jornada com a Rumo.</p>
+<div class="pt-4">
+<button class="bg-white text-secondary font-button text-button px-10 py-5 rounded-xl shadow-xl hover:bg-surface-bright transition-all active:scale-95 font-bold">
+                    Testar Grátis por 14 dias
+                </button>
+</div>
+<p class="text-sm opacity-75">Não é necessário cartão de crédito para começar.</p>
+</div>
+</section>
+<!-- Section 11: Footer -->
+<footer class="bg-primary pt-16 pb-8 text-on-primary">
+<div class="max-w-container-max-width mx-auto px-gutter grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+<div class="space-y-6">
+<img alt="Rumo Logo White" class="h-8 brightness-0 invert" src="https://lh3.googleusercontent.com/aida-public/AB6AXuABATWSeqMwyRWFsvIzZjYo3PetGrP1fqnUIeGy2-tFu7vTpee1sN-4eOF0UiiJLFCedpp3XNV59UdUa4e86oPx_KluZtInsdgnEyTqHcRXwvKAm_ac1uDmVd_VwcsmOM1q8G9gERHHc1VvaA7rRHqLIWhh4UMORHLIolZfdpBHu1AHMciTN-G7qyooXjH1PVoSlx1T3ta5VuAi2LV1ycqJIsE9NRafQ4Q4UF1pIEoBozBPOR9p07UChlLnpnCMhvEZXOvF8b9dMm0">
+<p class="text-primary-fixed-dim text-sm">Redefinindo a bússola do turismo digital através de tecnologia e confiança.</p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary transition-colors" href="#"><span class="material-symbols-outlined text-[20px]">public</span></a>
+<a class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary transition-colors" href="#"><span class="material-symbols-outlined text-[20px]">alternate_email</span></a>
+<a class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary transition-colors" href="#"><span class="material-symbols-outlined text-[20px]">share</span></a>
+</div>
+</div>
+<div>
+<h4 class="font-bold mb-6 text-lg">Produto</h4>
+<ul class="space-y-4 text-primary-fixed-dim text-sm">
+<li class=""><a class="hover:text-white transition-colors" href="#">Funcionalidades</a></li>
+<li class=""><a class="hover:text-white transition-colors" href="#">Preços</a></li>
+<li class=""><a class="hover:text-white transition-colors" href="#">Estudos de Caso</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold mb-6 text-lg">Empresa</h4>
+<ul class="space-y-4 text-primary-fixed-dim text-sm">
+<li class=""><a class="hover:text-white transition-colors" href="#">Sobre Nós</a></li>
+<li class=""><a class="hover:text-white transition-colors" href="#">Carreiras</a></li>
+<li class=""><a class="hover:text-white transition-colors" href="#">Blog</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold mb-6 text-lg">Baixe o App</h4>
+<div class="space-y-4">
+<button class="flex items-center gap-3 bg-white/10 p-3 rounded-lg w-full border border-white/20 hover:bg-white/20 transition-all">
+<span class="material-symbols-outlined">smartphone</span>
+<div class="text-left">
+<p class="text-[10px] opacity-70">Download on the</p>
+<p class="font-bold text-sm leading-none">App Store</p>
+</div>
+</button>
+<button class="flex items-center gap-3 bg-white/10 p-3 rounded-lg w-full border border-white/20 hover:bg-white/20 transition-all">
+<span class="material-symbols-outlined">ad_units</span>
+<div class="text-left">
+<p class="text-[10px] opacity-70">Get it on</p>
+<p class="font-bold text-sm leading-none">Google Play</p>
+</div>
+</button>
+</div>
+</div>
+</div>
+<div class="max-w-container-max-width mx-auto px-gutter border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-primary-fixed-dim">
+<p class="">© 2024 Rumo SaaS. Todos os direitos reservados.</p>
+<div class="flex gap-6">
+<a class="hover:text-white" href="#">Privacidade</a>
+<a class="hover:text-white" href="#">Termos de Uso</a>
+</div>
+</div>
+</footer>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const nav = document.querySelector('nav');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    nav.classList.add('h-16');
+                    nav.classList.remove('h-20');
+                } else {
+                    nav.classList.add('h-20');
+                    nav.classList.remove('h-16');
+                }
+            });
+        });
+    </script>
+
+
+
+
+</body></html>
