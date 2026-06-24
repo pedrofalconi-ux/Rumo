@@ -1,4 +1,4 @@
-# Rumo | Monte, compre e gerencie sua viagem
+# Rumo - Landing Page
 
 Uma Landing Page moderna e de alta fidelidade para a plataforma **Rumo**, desenvolvida para agências e viajantes que buscam otimização, economia e uma experiência de viagem sem atritos. Este projeto foi portado de um design Stitch para uma aplicação web real em **Next.js** utilizando as novidades do **Tailwind CSS v4**.
 
